@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="src/style.css">
+  <title>JetBrains</title>
+</head>
+
+<body class="">
+
+  <header class="bg-slate-950">
+    <div class="relative max-w-7xl mx-auto px-6 py-6 flex items-center justify-between text-white ">
+
+      <!-- Logo -->
+      <img src="/assets/asset 35.svg" class="h-7 w-auto md:h-9 " />
+
+      <!-- Right Side  Desktop-->
+      <div class="max-md:hidden flex items-center gap-6 text-[#A3A3A4]  " id="nav-content">
+
+        <!-- Nav -->
+        <nav>
+          <ul class="flex gap-6 md:text-xl">
+            <li><a href="#" class="hover:text-white transition-colors">Products</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Education</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Solutions</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Store</a></li>
+          </ul>
+        </nav>
+
+        <!-- Icons -->
+        <ul class="flex gap-6 text-[15px]  cursor-pointer ">
+          <li>
+            <i class="fa-solid fa-magnifying-glass open-search hover:text-white"></i>
+          </li>
+          <li>
+            <i class="fa-regular fa-user hover:text-white"></i>
+          </li>
+          <li>
+            <i class="fa-solid  fa-cart-shopping hover:text-white"></i>
+          </li>
+          <li>
+            <i class="fa-solid fa-language hover:text-white"></i>
+          </li>
+        </ul>
+
+      </div>
+
+
+      <!-------   Mobile structure    ------->
+
+
+      <!-- Mobile Menu Button -->
+      <nav
+        class="mobile-nav absolute top-16 left-0 w-full bg-slate-950 text-white py-4 px-6 md:hidden transition-all duration-300 ease-in-out opacity-0 invisible -translate-y-4">
+        <ul class="flex flex-col gap-6">
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Store</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search Container -->
+      <div id="search-container"
+        class="absolute inset-0 w-full h-full md:w-99 md:left-auto md:right-0 bg-slate-950 flex items-center px-6 transition-all duration-300 ease-in-out transform scale-x-0 opacity-0 invisible origin-right z-50">
+        <input id="search-input" type="text" placeholder="Search JetBrains..."
+          class="w-full bg-transparent border-none outline-none text-white text-lg placeholder-slate-500">
+
+        <button id="close-search" class="ml-4 text-[#A3A3A4] hover:text-white">
+          <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+      </div>
+
+
+
+      <div class="space-x-6 md:hidden text-sm text-[#A3A3A4] relative">
+        <i class="fa-solid fa-magnifying-glass open-search  md:hidden text-lg text-slate-500 mr-3"></i>
+
+        <button id="toggle-btn" class="overflow-hidden">
+          <i id="menu-icon-i" class="fa-solid fa-bars transition-all text-xl duration-300 ease-in-out inline-block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+
+</html>
