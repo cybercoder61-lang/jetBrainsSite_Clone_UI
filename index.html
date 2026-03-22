@@ -9,7 +9,7 @@
   <title>JetBrains</title>
 </head>
 
-<body class="bg-black">
+<body class="bg-black relative overflow-hidden">
 
   <header class="bg-[#19191C]">
     <div class="relative max-w-7xl mx-auto px-6 py-6 flex items-center justify-between text-white ">
@@ -88,17 +88,37 @@
   </header>
 
 
-  <section class="max-w-full h-auto">
-    <div class="border-[#9371FD]">
-      <h2>Top coding agents, natively integrated in your IDEs</h2>
-      <p>Now with Codex joining the lineup</p>
-      <p>Use it via JetBrains AI, or connect your OpenAI API key or ChatGPT account, all in one unified IDE experience.
+  <!-- Glow 1: Top Left Purple -->
+  <div
+    class="absolute top-[0%] left-[-10%] w-[500px] h-[500px] bg-purple-600/30 rounded-full blur-[120px] -z-10 pointer-events-none">
+  </div>
+
+  <!-- Glow 2: Center Right Blue/Indigo -->
+  <div
+    class="absolute top-[10%] right-[-5%] w-[600px] h-[900px] bg-purple-600/30 rounded-full blur-[120px] -z-10 pointer-events-none">
+  </div>
+
+  <section class="w-full flex pt-24 pb-14 relative ">
+    <div
+      class="w-full max-w-[1360px] mx-auto pl-2.5 pr-12 pb-52 pt-4  border-3 rounded-xl space-y-6 border-[#9371FD]  text-left flex items-start flex-col  relative">
+
+      <div class="absolute  bottom-0 right-0 
+              border w-[400px] h-[292px]
+              bg-[url('/assets/asset_202.svg')] 
+              bg-contain bg-no-repeat 
+              z-0">
+      </div>
+
+      <h2 class="text-4xl font-bold text-white">Top coding agents, natively integrated in your IDEs</h2>
+      <p class="text-[#9371FD]">Now with Codex joining the lineup</p>
+      <p class="text-gray-400 lin">
+        Use it via JetBrains AI, or connect your OpenAI API key or ChatGPT account, all in one unified IDE experience.
       </p>
-      <button class="">Try now </button>
+      <button class="text-lg px-8 py-3 bg-white rounded-full text-black font-medium transition">Try now</button>
     </div>
   </section>
 
-  <script type="module" src="src/main.js"></script>
+  <!-- <script type="module" src="src/main.js"></script> -->
 </body>
 
 </html>
