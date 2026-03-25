@@ -79,11 +79,13 @@
 
 
 
-      <div class="space-x-6 md:hidden text-sm text-[#A3A3A4] relative">
-        <i class="fa-solid fa-magnifying-glass open-search  md:hidden text-lg text-slate-500 mr-3"></i>
+      <div class="space-x-6 md:hidden  text-[#A3A3A4] relative">
+        <i
+          class="fa-solid fa-magnifying-glass open-search text-sm  md:hidden text-lg text-slate-500 mr-3 min-[412px]:text-lg "></i>
 
         <button id="toggle-btn" class="overflow-hidden">
-          <i id="menu-icon-i" class="fa-solid fa-bars transition-all text-xl duration-300 ease-in-out inline-block"></i>
+          <i id="menu-icon-i" class="fa-solid fa-bars transition-all text-sm duration-300 ease-in-out inline-block
+             min-[412px]:text-lg"></i>
         </button>
       </div>
     </div>
@@ -187,14 +189,24 @@
   </section>
 
   <section class="w-full flex  pb-14 relative lg:pt-24">
-    <div>
+    <div class="mx-auto">
 
-      <div class="">
-        <h2>For {Developers}</h2>\
-        <p>Enjoy building software</p>
+
+      <div class="max-[1270px] px-3 mx-[-16px] ">
+        <div class="max-[915px]  ">
+          <h2 class="text-[#8473ff] text-3xl font-bold">For {Developers}</h2>
+          <p class="text-white text-4xl/snug font-bold mt-4
+        sm:text-7xl/snug">Enjoy building software</p>
+        </div>
       </div>
 
+      <div class="max-w-[1360px] border-amber-400">
+        <h2 class="text-white text-4xl">A rich suite of tools that provide an exceptional developer experience</h3>
 
+        <div class="">
+          <div class=""></div>
+        </div>
+      </div>
 
     </div>
   </section>
