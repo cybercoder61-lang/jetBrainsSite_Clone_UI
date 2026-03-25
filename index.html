@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com" />
+
   <title>JetBrains</title>
 </head>
 
@@ -101,23 +103,24 @@
 
 
   <section class="w-full flex pt-24 pb-14 relative ">
-    <div class="w-full max-w-[1360px] mx-auto pl-2.5 pr-12 pb-52 pt-4  border-3 rounded-xl space-y-6 border-[#9371FD]  text-left flex items-start flex-col  relative 
-      sm:p-8 md:mx-9
+    <div class="w-full max-w-340 mx-auto pl-2.5 pr-12 pb-52 pt-4  border-3 rounded-xl space-y-6 border-[#9371FD]  text-left flex items-start flex-col  relative 
+      sm:p-8 
+      md:mx-9
        lg:mx-auto lg:p-12
        ">
 
       <span
-        class="invisible lg:visible absolute top-[15%] left-[-80px] px-4 py-2 text-base rounded-t-md bg-[#9371FD] text-white rotate-270">JetBrains
+        class="invisible lg:visible absolute top-[15%] left-20 px-4 py-2 text-base rounded-t-md bg-[#9371FD] text-white rotate-270">JetBrains
         AI</span>
 
       <div class="absolute  bottom-0 right-0 
-              border w-[400px] h-[292px]
+              border w-100 h-73
               bg-[url('/assets/asset_202.svg')] 
               bg-contain bg-no-repeat 
-              z-0">
+                z-0">
       </div>
 
-      <h2 class="text-4xl/17 font-bold text-white sm:text-6xl/17 sm:max-w-full sm:pr-5 lg:max-w-[860px]">Top coding
+      <h2 class="text-4xl font-bold text-white sm:text-6xl/17 sm:max-w-full sm:pr-5 lg:max-w-215">Top coding
         agents,
         natively integrated
         in your IDEs</h2>
@@ -129,26 +132,74 @@
     </div>
   </section>
 
-  <section class="w-full flex pt-24 pb-14 relative ">
-    <div class="bg-amber-400 w-full max-w-[1360px] mx-auto ">
-      <img src="/assets/asset 3.svg" alt="">
-      <p>Run AI agents side by side in one unified workflow</p>
-      <div class="">
-        <button>
-          Download for macOS
-          <select name="" id="">
-            <option value="">Apple silicon</option>
-            <option value="">Intel</option>
-          </select>
-        </button>
-        <p>Learn more <i class="fa-solid right-arrow"></i></p>
-      </div>
+  <section class="w-full flex  pb-14 relative lg:pt-24 ">
+    <div class=" mx-4 border-green-400 border-2 w-full max-w-340 rounded-xl  flex justify-between gap-11 items-center p-4
+    sm:mx-6 sm:p-12 
+    lg:mx-auto lg:py-4 lg:px-12
+    bg-[url(/assets/asset_190.png)]  bg-center">
 
-      <img src="/assets/asset 4.png" alt="">
+
+      <div class="flex flex-col space-y-12 
+      sm:max-w-[540px]
+      lg:w-auto ">
+        <img src="/assets/asset 3.svg" class="w-22 h-10" alt="">
+        <p class="text-2xl text-white font-light
+        sm:text-3xl">Run AI agents side by side in one unified workflow</p>
+
+
+        <div class="relative inline-flex flex-col items-center
+        sm:items-start
+        lg:flex-row lg:gap-5
+        ">
+          <!-- Button Group -->
+          <div class="flex items-center justify-center  bg-white rounded-full overflow-hidden
+          ">
+            <button class="px-4 py-2 border-0 font-normal hover:bg-gray-100
+            sm:text-5 sm:px-6 sm:py-2
+            lg:px-9 lg:py-3 lg:text-[19px] lg:font-normal">
+              Download for macOS
+            </button>
+            <!-- The Arrow -->
+            <button id="dropdown-btn" class="border-none cursor-pointer outline-none px-2 py-2  hover:bg-gray-100
+            lg:text-2xl">
+              <i class="fa-solid fa-caret-down"></i>
+            </button>
+          </div>
+
+          <!-- Dropdown Menu -->
+          <ul id="dropdown-menu" class="absolute top-[70%] w-48 bg-black text-white rounded-lg shadow-lg z-10 border border-gray-800 
+          lg:top-[100%] lg:w-70
+         invisible opacity-0 -translate-y-2 transition-all duration-300 ease-out">
+            <li class="px-4 py-2 hover:bg-blue-500 hover:text-white cursor-pointer">Windows (.exe)</li>
+            <li class="px-4 py-2 hover:bg-blue-500 hover:text-white cursor-pointer">Linux (.deb)</li>
+          </ul>
+
+          <p class="text-white text-xl mt-2  font-light hover:underline pb-4
+          sm:text-5">Learn more <span> <i class="fa-solid fa-arrow-right text-sm "></i></span></p>
+
+        </div>
+
+
+      </div>
+      <img src="/assets/asset 4.png" class="w-auto h-92 object-contain  hidden lg:flex
+      " alt="">
     </div>
   </section>
 
-  <!-- <script type="module" src="src/main.js"></script> -->
+  <section class="w-full flex  pb-14 relative lg:pt-24">
+    <div>
+
+      <div class="">
+        <h2>For {Developers}</h2>\
+        <p>Enjoy building software</p>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
 </body>
 
 </html>
