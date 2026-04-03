@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Smooth image and bar transitions */
+        #main-img {
+            transition: opacity 0.4s ease, transform 0.5s ease;
+        }
+
+        #active-indicator {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .text-section {
+            opacity: 0.15;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .text-section.active {
+            opacity: 1;
+            transform: translateX(10px); /* Slight pop to show it's active */
+        }
+
+        /* The Fixed Track on the left */
+        .fixed-bar-track {
+            position: sticky;
+            top: 30vh; /* Bar is fixed 30% from the top */
+            height: 300px;
+            width: 3px;
+            background-color: #1e293b;
+            margin-right: 3rem;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-white">
+
+    <div class="max-w-7xl mx-auto flex px-16 relative">
+        
+        <!-- FIXED BAR -->
+        <!-- We wrap it in a div that starts where the text starts -->
+        <div class="pt-[30vh]"> 
+            <div class="fixed-bar-track hidden md:block">
+                <div id="active-indicator" class="absolute w-full h-1/3 bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.6)] top-0"></div>
+            </div>
+        </div>
+
+        <!-- Left Side: Text Sections -->
+        <div class="w-1/2 pt-[30vh]"> <!-- Match the bar's top padding -->
+            
+            <!-- Section 1 -->
+            <div class="text-section mb-[90vh] active" data-pos="0%" data-img="/assets/asset 0.png">
+                <h2 class="text-5xl font-bold mb-6 tracking-tight">WebStorm</h2>
+                <p class="text-gray-400 text-xl leading-relaxed">
+                    Now this text starts exactly at the top of the bar. It won't overflow or start too high.
+                </p>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="text-section mb-[90vh]" data-pos="33.33%" data-img="/assets/asset 1.png">
+                <h2 class="text-5xl font-bold mb-6">Deep Intelligence</h2>
+                <p class="text-gray-400 text-xl leading-relaxed">
+                    As this text reaches the 30% line of the screen, the blue indicator moves down.
+                </p>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="text-section mb-[90vh]" data-pos="66.66%" data-img="/assets/asset 2.png">
+                <h2 class="text-5xl font-bold mb-6">Full Ecosystem</h2>
+                <p class="text-gray-400 text-xl leading-relaxed">
+                    Everything stays aligned until the very end of the scroll.
+                </p>
+            </div>
+
+            <!-- Spacer to allow last item to reach the bar -->
+            <div class="h-[60vh]"></div>
+        </div>
+
+        <!-- Right Side: Sticky Image -->
+        <div class="w-1/2 h-screen sticky top-0 flex items-center justify-center pl-10">
+            <div class="w-full aspect-video bg-[#111] rounded-2xl overflow-hidden border border-white/5 shadow-2xl">
+                <img id="main-img" src="/assets/asset 0.png" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.text-section');
+        const indicator = document.getElementById('active-indicator');
+        const mainImg = document.getElementById('main-img');
+
+        const observerOptions = {
+            root: null,
+       
+            /* 
+               The trigger zone is now a thin line exactly 30% from the top 
+               of the screen, which matches where your bar starts.
+            */
+            rootMargin: '-30% 0px -69% 0px', 
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 1. Set Active Text
+                    sections.forEach(s => s.classList.remove('active'));
+                    entry.target.classList.add('active');
+
+                    // 2. Move Bar Indicator
+                    const pos = entry.target.getAttribute('data-pos');
+                    indicator.style.top = pos;
+
+                    // 3. Swap Image
+                    const newImg = entry.target.getAttribute('data-img');
+                    mainImg.style.opacity = '0';
+                    mainImg.style.transform = 'scale(0.98)';
+                    
+                    setTimeout(() => {
+                        mainImg.src = newImg;
+                        mainImg.style.opacity = '1';
+                        mainImg.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
